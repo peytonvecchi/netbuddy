@@ -10,10 +10,34 @@ Build `netaudit`, a network config backup and compliance checker, as a real Pyth
 1. Backup + compliance (current phase)
 2. Config generation with Jinja2
 3. Source of truth with NetBox
-4. Modern APIs (eAPI, RESTCONF, gNMI)
+4. Modern APIs (RESTCONF, gNMI; eAPI only applies to Arista). Needs an API-capable virtual platform, since IOU has none of these.
 5. CI/CD with GitHub Actions
 
 **Best practices we're following:** `src/` layout, `pyproject.toml`, a real CLI, separation of concerns, typed models (Pydantic), tests with mocked devices, config kept out of code, logging instead of `print`, linting and type checking.
+
+---
+
+## Our environment
+
+| Item | Value |
+|---|---|
+| Host shell | Linux (prompt `peyton@PC`) |
+| Project path | `/home/peyton/Workspace/code/netaudit` |
+| Python | 3.11+ inside `.venv` |
+| Lab | GNS3 with virtual Cisco IOU devices |
+| Netmiko `device_type` | `cisco_ios` (SSH) |
+| Config command | `show running-config` |
+
+**Still to fill in:** node count, topology sketch, how the host reaches the nodes (management network), and where credentials will live.
+
+**What the IOU/GNS3 lab means for the design:**
+- **Device model needs a platform field.** Netmiko selects behavior by `device_type`, so every device record carries one (`cisco_ios` for IOU).
+- **Collector:** SSH through Netmiko. Netmiko turns off paging for `cisco_ios` sessions, so `show running-config` returns the full config.
+- **Rules are written against IOS syntax.** Examples: `ntp server ...`, `snmp-server community ...`, `ip ssh version 2`, `banner motd ...`.
+- **Test fixtures are IOS configs.** Save real `show running-config` output from a lab node as `tests/fixtures/ios_running_config.txt`.
+- **SSH is not on by default in IOS.** Each node needs a hostname, a domain name, an RSA key (`crypto key generate rsa`), a local user, and `transport input ssh` on the vty lines before Netmiko can connect.
+- **Host-to-node reachability depends on GNS3 networking.** A cloud or NAT node (or the GNS3 VM's network) bridges your host to the lab. Confirm you can SSH to each node by hand before writing collector code.
+- **Phase 4 caveat:** IOU does not support eAPI (Arista-only), RESTCONF, or gNMI. Reaching Phase 4 will need a different virtual platform (for example CSR1000v or Cat8000v) or a revised phase.
 
 ---
 
@@ -220,7 +244,8 @@ shell finds .venv/bin/netaudit  (on PATH while the venv is active)
 **The generated launcher** (`cat .venv/bin/netaudit`):
 
 ```python
-#!/home/<you>/.../.venv/bin/python3
+#!/home/peyton/Workspace/code/netaudit/.venv/bin/python3
+# -*- coding: utf-8 -*-
 import re
 import sys
 from netaudit.cli import app
@@ -284,6 +309,7 @@ ModuleNotFoundError: No module named 'netaudit.cli'
 
 **Next: Step 11, design `models.py`.**
 The Pydantic objects every module shares. First question to answer: *what does the app need to know about a device before it can connect and pull its config?*
+For our lab, think about: a name, a management address, a platform (`device_type`), a port, and where the username and password come from. Credentials should not be stored on the device model in plain text.
 
 **Planned module layout (from the earlier design):**
 
@@ -306,5 +332,7 @@ src/netaudit/
 
 - Where should credentials live instead of in the repo?
 - What should `check` exit with when a rule fails? (Think about CI.)
-- How will tests run on a machine with no lab?
+- How will tests run on a machine with no lab? (Saved IOS configs in `tests/fixtures/`, with Netmiko mocked.)
+- How does my host reach the GNS3 nodes, and will those management addresses stay the same after the project is reopened?
+- Which platform will replace IOU when we reach Phase 4?
 - Try the `tomllib` snippet on your own `pyproject.toml` and print `data["project"]["scripts"]`.
