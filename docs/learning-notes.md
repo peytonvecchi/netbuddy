@@ -1,10 +1,10 @@
 # netaudit: Learning Notes
 
-A reference for what we've built and learned so far. Suggested location: `docs/learning-notes.md`.
+A reference for what we've built and learned so far.
 
 ## Project goal
 
-Build `netaudit`, a network config backup and compliance checker, as a real Python application (not a script). It pulls configs from virtual Arista cEOS devices in GNS3, stores them in Git, and checks them against compliance rules.
+Build `netaudit`, a network config backup and compliance checker, as a real Python application (not a script). It pulls configs from virtual Cisco IOU devices in GNS3, stores them in Git, and checks them against compliance rules.
 
 **Roadmap:**
 1. Backup + compliance (current phase)
