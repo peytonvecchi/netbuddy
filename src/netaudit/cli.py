@@ -2,7 +2,6 @@ import typer
 
 app = typer.Typer(help="Network config backup and compliance checker")
 
-
 @app.command()
 def backup() -> None:
     """Collect device configs and store them."""
