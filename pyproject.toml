@@ -12,4 +12,4 @@ dependencies = ["typer>=0.12", "pydantic>=2"]
 dev = ["pytest", "ruff", "mypy", "pre-commit"]
 
 [project.scripts]
-netaudit = "netaudit.cli:app"
+netbuddy = "netbuddy.cli:app"
