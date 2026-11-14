@@ -1,5 +1,4 @@
 .venv
-learning-notes.md
+.pytest_cache
 __pycache__
 templateLOG.md
-.pytest_cache
