@@ -3,7 +3,10 @@
 
 
 ## Progress:
--  
+- Changed project name from `netaudit` to `netbuddy`.
+- Fixed any and all errors as a result of the project change.
+- Rebuilt the virtual environment and installed the `netbuddy` package.
+- Verified `netbuddy` is working as intended and no other items are named `netaudit`
 
 ## Learned:
 
@@ -30,7 +33,7 @@
   - `.venv` The argument to venv: the folder to create. The leading dot makes it a hidden folder on Linux
 3. `pip install -e ".[dev]"` 
   - `pip` Python's package installer
-  - `install` The pip subcommand for installing something
+  - `install` The pip subcommand for installing somethingI. This changed worked bec
   - `-e` Short for editable. Instead of copying your code into `site-packages`, pip writes a `.pth` link pointing at `src/`, so edits take effect immediately
   - `.` The current folder. It means "install the project I'm standing in", and pip reads `pyproject.toml` there. That's why you run it from the root of the project.
   - `[dev]` Selects the optional dependency group named `dev` in `pyproject.toml`. Without it, we would only install the runtime dependencies
