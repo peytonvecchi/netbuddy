@@ -2,3 +2,4 @@
 learning-notes.md
 __pycache__
 templateLOG.md
+.pytest_cache
