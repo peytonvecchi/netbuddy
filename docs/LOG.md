@@ -7,6 +7,7 @@
 - Fixed any and all errors as a result of the project change.
 - Rebuilt the virtual environment and installed the `netbuddy` package.
 - Verified `netbuddy` is working as intended and no other items are named `netaudit`
+  - Ran command `grep -r netaudit . --exclude-dir=.venv --exclude-dir=.git` for verification
 
 ## Learned:
 
@@ -16,7 +17,6 @@
   - With hatchling (what we're using), it looks for the package in a few default places, including `src/<name/>` and `<name>/` at the project root
 2. What is the purpose of `__init__.py` in this context?
   - `__init__.py` marks a folder as a regular package. Its presence tells Python "this folder is importable, so treat `netbuddy` as a package."
-3. 
 
 
 ### Code:
@@ -39,6 +39,12 @@
   - `[dev]` Selects the optional dependency group named `dev` in `pyproject.toml`. Without it, we would only install the runtime dependencies
   - The quotes around `".[dev]"`. Shells like zsh read square brackets as a pattern, so the quotes pass the text to pip unchanged.
   - **Put together:** install the project in this folder as an editable link, plus its developer tools
+4. `grep -r netaudit . --exclude-dir=.venv`
+  - `grep` searches text for a pattern and prints the matching lines
+  - `-r` means recursive: search every file in every subfolder
+  - `netaudit` is the pattern to look for
+  `.` is where to search: the current folder
+  - `--exclude-dir=.venv` skips the current virtual environment, which holds lots of generated files.
 
 ## Troubleshooting:
 - Symptom: running `netbuddy backup` returns `buddy: command not found`
