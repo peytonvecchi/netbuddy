@@ -78,4 +78,4 @@
   12. As soon as I changed the project name from `netaudit` to `netbuddy`, I was able to install netbuddy with the command `pip install -e ".[dev]"`. This changed worked because hatchling builds its search path from `name`, so `netaudit` made it look for `src/netaudit`, which no longer existed
 - Verified: The command `netbuddy backup` works as intended
 
-## Next Objective:
+## Next Objective: Pickup where netaudit left off
