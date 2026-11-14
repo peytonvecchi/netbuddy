@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "netaudit"
+name = "netbuddy"
 version = "0.1.0"
 requires-python = ">=3.11"
 dependencies = ["typer>=0.12", "pydantic>=2"]

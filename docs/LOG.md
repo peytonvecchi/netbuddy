@@ -1,5 +1,5 @@
 # 2026-11-14
-## Objective: Iterate on netbuddy
+## Objective: Rename netaudit to netbuddy, and update code to reflect the change
 
 
 ## Progress:
@@ -8,8 +8,13 @@
 ## Learned:
 
 ### Concepts:
-- Q: Would `pip install -e` command work even without structuring my project with a `src/netbuddy` directory
-  - A: [ANSWER HERE]
+1. Would `pip install -e "[.dev]"` command work even without structuring my project with a `src/netbuddy` directory
+  - Yes, `pip install -e` doesn't require `src/`. What it requires is that the **build backend can find your package**
+  - With hatchling (what we're using), it looks for the package in a few default places, including `src/<name/>` and `<name>/` at the project root
+2. What is the purpose of `__init__.py` in this context?
+  - `__init__.py` marks a folder as a regular package. Its presence tells Python "this folder is importable, so treat `netbuddy` as a package."
+3. 
+
 
 ### Code:
 1. `which pip`
@@ -33,8 +38,8 @@
   - **Put together:** install the project in this folder as an editable link, plus its developer tools
 
 ## Troubleshooting:
-- Symptom: running `netaudit backup` returns `netaudit: command not found`
-- Cause: I updated pyproject.toml to use the command `netbuddy` instead of `netaudit`
+- Symptom: running `netbuddy backup` returns `buddy: command not found`
+- Cause: I was still using the old, non-existent `netaudit` virtual environment instead of building a new `netbuddy` virtual environment and installing `netbuddy` there.
 - Resolution Steps:
   1. I asked AI if uninstalling `netaudit` and installing `netbuddy` with pip would fix the issue. AI said yes
   2. I ran `pip uninstall netaudit` and got another error: `error: externally-managed-environment`
@@ -58,7 +63,10 @@
   7. I ran the commands and then ran `which pip` to prove the `pip` I'm using now points to `Workspace/code/netbuddy/.venv/bin/pip`. It does.
   8. Since the old `netaudit` virtual environment was destroyed, I no longer need to run `pip uninstall netaudit`.
   9. I can run `pip install -e ".[dev]"` to install my `netbuddy` Python package.
-     - We are running this command because the rebuilt `.venv` is empty. This command reads the renamed `pyproject.toml`, installs the dependencies, links `src/netbuddy/`, and generates the new `netbuddy` command. 
-- Verified:
+     - We are running this command because the rebuilt `.venv` is empty. This command reads the renamed `pyproject.toml`, installs the dependencies, links `src/netbuddy/`, and generates the new `netbuddy` command.
+  10. I ran `pip install -e ".[dev]"` and got the error message `error: subprocess-exited-with-error, Preparing editable metadata (pyproject.toml) did not run successfully.`
+  11. I looked at the pyproject.toml file, and saw that `[project] name` was still set to `netaudit` instead of `netbuddy`.
+  12. As soon as I changed the project name from `netaudit` to `netbuddy`, I was able to install netbuddy with the command `pip install -e ".[dev]"`. This changed worked because hatchling builds its search path from `name`, so `netaudit` made it look for `src/netaudit`, which no longer existed
+- Verified: The command `netbuddy backup` works as intended
 
 ## Next Objective:
