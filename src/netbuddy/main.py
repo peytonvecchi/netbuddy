@@ -1,7 +1,6 @@
 import argparse
 
 def main():
-    print("hello world")
     parser = build_argument_parser()
     args = parser.parse_args()
     print(args)
