@@ -1,9 +1,12 @@
 import argparse
+import ipaddress
 
 def main():
     parser = build_argument_parser()
     args = parser.parse_args()
-    print(args)
+    match args.command:
+        case "scan":
+            print("check: needs to be implemented")
 
 def build_argument_parser() -> argparse.ArgumentParser:
     argument_parser = argparse.ArgumentParser(
@@ -19,11 +22,11 @@ def build_argument_parser() -> argparse.ArgumentParser:
         help="Scan a subnet for devices."
     )
     scan.add_argument(
-        "subnet", 
+        "subnet",
+        type=ipaddress.ip_network, 
         help="Subnet to scan, e.g. 192.168.1.0/24"
     )
     return argument_parser
-
 
 if __name__ == "__main__":
     main()
