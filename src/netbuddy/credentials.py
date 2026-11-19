@@ -7,7 +7,8 @@ class Credentials:
 
     def __init__(self):
         self.system = "netbuddy"
-        self.yaml_file_path = pathlib.Path(f"src/{self.system}/data/credential.yaml")
+        self.yaml_file_name = "username.yaml"
+        self.yaml_file_path = pathlib.Path(f"src/{self.system}/data/{self.yaml_file_name}")
         self.username = ""
 
     def check_credentials(self) -> None:
