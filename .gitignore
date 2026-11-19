@@ -1,4 +1,5 @@
-.venv
 .pytest_cache
+.venv
+.vscode
 __pycache__
-templateLOG.md
+worklog-template.md
