@@ -15,22 +15,22 @@ class Credentials:
         if not self.yaml_file_path.is_file():
             self.set_credentials()
         else:
-            self.load_username()
+            self.load_username_from_yaml()
 
     def set_credentials(self) -> None:
         username = input("please enter the username you use to SSH to your devices: ")
         password = getpass.getpass(prompt=f"please enter your password for {username}")
         self.username = username
         keyring.set_password(self.system, username, password)
-        self.write_credential_yaml()
+        self.write_username_to_yaml()
 
-    def write_credential_yaml(self) -> None:
+    def write_username_to_yaml(self) -> None:
         data = {"username": self.username}
         self.yaml_file_path.parent.mkdir(parents=True, exist_ok=True)
         with open(self.yaml_file_path, "w", encoding="utf-8") as file:
             yaml.safe_dump(data, file, default_flow_style=False, sort_keys=False)
 
-    def load_username(self) -> None:
+    def load_username_from_yaml(self) -> None:
         with open(self.yaml_file_path, "r", encoding="utf-8") as file:
             data = yaml.safe_load(file)
         self.username = data["username"]
