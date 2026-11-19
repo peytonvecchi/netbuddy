@@ -1,12 +1,16 @@
 import argparse
+from netbuddy import credentials
 import ipaddress
 
 def main():
     parser = build_argument_parser()
     args = parser.parse_args()
+    cred = credentials.Credentials()
+    cred.check_credentials()
     match args.command:
         case "scan":
             print("check: needs to be implemented")
+            print(cred.get_password())
 
 def build_argument_parser() -> argparse.ArgumentParser:
     argument_parser = argparse.ArgumentParser(
