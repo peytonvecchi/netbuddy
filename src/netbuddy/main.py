@@ -1,16 +1,21 @@
 import argparse
-from netbuddy import credentials
+from netbuddy import credential_manager
 import ipaddress
 
 def main():
     parser = build_argument_parser()
     args = parser.parse_args()
-    cred = credentials.Credentials()
-    cred.check_credentials()
+    cred_man = credential_manager.CredentialManager()
+    cred_man.check_credentials()
     match args.command:
         case "scan":
             print("check: needs to be implemented")
-            print(cred.get_password())
+            print(cred_man.get_password())
+        case "set-credentials":
+            cred_man.set_credentials()
+        case "delete-credentials":
+            cred_man.delete_credentials()
+            
 
 def build_argument_parser() -> argparse.ArgumentParser:
     argument_parser = argparse.ArgumentParser(
@@ -29,6 +34,14 @@ def build_argument_parser() -> argparse.ArgumentParser:
         "subnet",
         type=ipaddress.ip_network, 
         help="Subnet to scan, e.g. 192.168.1.0/24"
+    )
+    subparsers.add_parser(
+        "set-credentials",
+        help="sets SSH credentials that will be used to log in to network devices"
+    )
+    subparsers.add_parser(
+        "delete-credentials",
+        help="deletes SSH credentials"
     )
     return argument_parser
 

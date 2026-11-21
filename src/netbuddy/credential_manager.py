@@ -3,12 +3,12 @@ import keyring
 import pathlib
 import yaml
 
-class Credentials:
+class CredentialManager:
 
     def __init__(self):
-        self.system = "netbuddy"
+        self.service = "netbuddy"
         self.yaml_file_name = "username.yaml"
-        self.yaml_file_path = pathlib.Path(f"src/{self.system}/data/{self.yaml_file_name}")
+        self.yaml_file_path = pathlib.Path(f"src/{self.service}/data/{self.yaml_file_name}")
         self.username = ""
 
     def check_credentials(self) -> None:
@@ -19,10 +19,11 @@ class Credentials:
 
     def set_credentials(self) -> None:
         username = input("please enter the username you use to SSH to your devices: ")
-        password = getpass.getpass(prompt=f"please enter your password for {username}")
+        password = getpass.getpass(prompt=f"please enter your password for {username}: ")
         self.username = username
-        keyring.set_password(self.system, username, password)
+        keyring.set_password(self.service, username, password)
         self.write_username_to_yaml()
+        print("credentials set")
 
     def write_username_to_yaml(self) -> None:
         data = {"username": self.username}
@@ -36,4 +37,10 @@ class Credentials:
         self.username = data["username"]
 
     def get_password(self) -> str:
-       return keyring.get_password(self.system, self.username)
+       return keyring.get_password(self.service, self.username)
+
+    def delete_credentials(self) -> None:
+        keyring.delete_password(self.service, self.username)
+        self.yaml_file_path.unlink()
+        self.username = ""
+        print("credentials deleted")
