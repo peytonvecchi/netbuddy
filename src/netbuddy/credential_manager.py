@@ -1,21 +1,25 @@
 import getpass
 import keyring
 import pathlib
+import sys
 import yaml
 
 class CredentialManager:
 
     def __init__(self):
         self.service = "netbuddy"
-        self.yaml_file_name = "username.yaml"
+        self.yaml_file_name = "credential_username.yaml"
         self.yaml_file_path = pathlib.Path(f"src/{self.service}/data/{self.yaml_file_name}")
         self.username = ""
 
-    def check_credentials(self) -> None:
-        if not self.yaml_file_path.is_file():
-            self.set_credentials()
-        else:
-            self.load_username_from_yaml()
+    def check_credentials(self, command: str) -> None:
+        if command != "set-credentials":
+            try:
+                self.load_username_from_yaml()
+                self.get_password()
+            except:
+                print("You currently have no credentials set to SSH into your network devices. Run `netbuddy set-credentials` to set your credentials.")
+                sys.exit(1)
 
     def set_credentials(self) -> None:
         username = input("please enter the username you use to SSH to your devices: ")
@@ -23,7 +27,7 @@ class CredentialManager:
         self.username = username
         keyring.set_password(self.service, username, password)
         self.write_username_to_yaml()
-        print("credentials set")
+        print(f"credentials set for {self.username}")
 
     def write_username_to_yaml(self) -> None:
         data = {"username": self.username}
@@ -36,11 +40,22 @@ class CredentialManager:
             data = yaml.safe_load(file)
         self.username = data["username"]
 
+    def get_credential_status(self) -> None:
+        print(f"credential username and password set for: {self.username}\n", end="")
+
+    def get_credential_info(self) -> None:
+        user_input = input("Warning: this will display your credential username and password in plaintext in the terminal. Would you like to continue? (y/N) ")
+        if user_input.lower() == "y" or user_input == "ye" or user_input == "yes":
+            password = self.get_password()
+            print(f"username: {self.username}\npassword: {password}")
+        else:
+            sys.exit(0)
+
     def get_password(self) -> str:
        return keyring.get_password(self.service, self.username)
 
     def delete_credentials(self) -> None:
         keyring.delete_password(self.service, self.username)
         self.yaml_file_path.unlink()
+        print(f"credentials deleted for {self.username}")
         self.username = ""
-        print("credentials deleted")
