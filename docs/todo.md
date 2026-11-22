@@ -5,5 +5,7 @@
 - [X] Use the keyring Python library to securely store user SSH credentials.
 - [X] Add credential set and delete function to netbuddy 
 - [X] Refine credential manager logic flow to automatically handle cases where a user does not have credentials set and they try to delete their credentials
-- [ ] Validate credential manager design to make sure it is implemented with best practice
-- [ ] Write any necessary tests for credential manager
+- [ ] Validate credential manager design to make sure it is implemented with best practice (will consult AI for this)
+- [ ] Validate overall program design to make sure it is implemented with best practice (again, will consult AI for this)
+- [ ] Get baseline knowledge of how to write proper unit tests by following [this tutorial](https://www.youtube.com/watch?v=cHYq1MRoyI0&t=33s)
+- [ ] Write all necessary tests before adding more code to `netbuddy`
