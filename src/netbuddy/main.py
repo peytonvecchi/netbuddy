@@ -41,19 +41,19 @@ def build_argument_parser() -> argparse.ArgumentParser:
     )
     subparsers.add_parser(
         "set-credentials",
-        help="sets SSH credentials that will be used to log in to network devices"
+        help="Sets SSH credentials that will be used to log in to network devices"
     )
     subparsers.add_parser(
         "delete-credentials",
-        help="deletes SSH credentials"
+        help="Deletes SSH credentials"
     )
     subparsers.add_parser(
         "credential-status",
-        help="returns current credential status for the set username"
+        help="Returns current credential status for the set username"
     )
     subparsers.add_parser(
         "credential-info",
-        help="returns current username and password"
+        help="Returns current username and password"
     )
     return argument_parser
 

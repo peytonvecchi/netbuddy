@@ -44,8 +44,8 @@ class CredentialManager:
         print(f"credential username and password set for: {self.username}\n", end="")
 
     def get_credential_info(self) -> None:
-        user_input = input("Warning: this will display your credential username and password in plaintext in the terminal. Would you like to continue? (y/N) ")
-        if user_input.lower() == "y" or user_input == "ye" or user_input == "yes":
+        user_input = input("WARNING: This will display your credential username and password in plaintext in the terminal. Would you like to continue? (y/N) ").lower()
+        if user_input == "y" or user_input == "ye" or user_input == "yes":
             password = self.get_password()
             print(f"username: {self.username}\npassword: {password}")
         else:
