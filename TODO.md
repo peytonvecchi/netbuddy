@@ -9,3 +9,4 @@
 - [ ] Validate overall program design to make sure it is implemented with best practice (again, will consult AI for this)
 - [ ] Get baseline knowledge of how to write proper unit tests by following [this tutorial](https://www.youtube.com/watch?v=cHYq1MRoyI0&t=33s)
 - [ ] Write all necessary tests before adding more code to `netbuddy`
+- [ ] Write logic that handles when a returned keyring password is None
