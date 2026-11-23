@@ -3,13 +3,15 @@ import keyring
 import pathlib
 import sys
 import yaml
+from platformdirs import user_config_dir
 
 class CredentialManager:
 
     def __init__(self):
         self.service = "netbuddy"
         self.yaml_file_name = "credential_username.yaml"
-        self.yaml_file_path = pathlib.Path(f"src/{self.service}/data/{self.yaml_file_name}")
+        self.yaml_directory_path = pathlib.Path(user_config_dir(self.service))
+        self.yaml_file_path = self.yaml_directory_path / self.yaml_file_name
         self.username = ""
 
     def check_credentials(self, command: str) -> None:
