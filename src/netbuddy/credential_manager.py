@@ -43,7 +43,6 @@ class CredentialManager:
     def load_username_from_yaml(self) -> None:
         with open(self.yaml_file_path, "r", encoding="utf-8") as file:
             data = yaml.safe_load(file)
-            if 
         self.username = data["username"]
 
     def get_credential_status(self) -> None:
