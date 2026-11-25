@@ -24,6 +24,7 @@
   - [ ] Red flag 11: `main()` is hard to test (`parse_args()` with no argv, real `CredentialManager()` built inside)
   - [ ] Red flag 12: command names are duplicated in the parser, the `match`, and `check_credentials`
 - [ ] `get_password` is annotated `-> str` but can return `None`
+- [ ] Write logic that handles when a returned keyring password is None
 - [ ] Confirmation prompt accepts "ye" as yes
 - [ ] `get_password` has 7-space indentation
 - [ ] Group and order imports in both files
@@ -34,4 +35,3 @@
 - [ ] Make sure `pyproject.toml` lists everything the code imports (`paramiko`, `keyring`, `pyyaml`, `platformdirs`) and reinstall
 - [ ] Get baseline knowledge of how to write proper unit tests by following [this tutorial](https://www.youtube.com/watch?v=cHYq1MRoyI0&t=33s)
 - [ ] Write all necessary tests
-- [ ] Write logic that handles when a returned keyring password is None
