@@ -8,9 +8,30 @@
 - [X] Validate credential manager design to make sure it is implemented with best practice (will consult AI for this)
 - [X] Validate overall program design to make sure it is implemented with best practice (again, will consult AI for this)
 - [X] Move the YAML file to the user config folder
-- [ ] Fix bare `except: ` in `check_credentials()` (`credential_manager.py`) 
-  - [X] Add FileNotFoundError exception in `check_credentials()` function
-  - [ ] Add `if` statement to check if data loaded from `credential_username.yaml` is loaded correctly (i.e., data is not `None`, and `username` is in data).
+- [ ] Write scan function
+- [ ] Fix red flags in code that AI pointed out:
+  - [x] Red flag 1: YAML path is relative to the working directory and sits inside the package (now uses `user_config_dir`)
+  - [ ] Verify the new config path works from another folder (`cd ~`, then `netbuddy credential-status`), and check the Windows folder name for a doubled `netbuddy\netbuddy` (`appauthor=False`)
+  - [ ] Red flag 2: bare `except:` in `check_credentials()` hides real errors (`FileNotFoundError` done; still need an empty-file / missing-`username` check in `load_username_from_yaml()` and to remove the temporary `except TypeError`)
+  - [ ] Red flag 3: a missing password goes undetected because `keyring.get_password` returns `None` (status lies, `delete_password` crashes)
+  - [ ] Red flag 4: `check_credentials()` secretly loads the username (call-order dependence) and knows CLI command names
+  - [ ] Red flag 5: `input`, `print`, and `sys.exit` inside `CredentialManager`
+  - [ ] Red flag 6: changing the username orphans the old keyring entry
+  - [ ] Red flag 7: no handling for a missing keyring backend
+  - [ ] Red flag 8: `scan` prints the password
+  - [ ] Red flag 9: no exit codes (`main()` returns `None`)
+  - [ ] Red flag 10: `match` in `main()` has no fallback case
+  - [ ] Red flag 11: `main()` is hard to test (`parse_args()` with no argv, real `CredentialManager()` built inside)
+  - [ ] Red flag 12: command names are duplicated in the parser, the `match`, and `check_credentials`
+- [ ] `get_password` is annotated `-> str` but can return `None`
+- [ ] Confirmation prompt accepts "ye" as yes
+- [ ] `get_password` has 7-space indentation
+- [ ] Group and order imports in both files
+- [ ] `\n` plus `end=""` in `get_credential_status`
+- [ ] No input validation or confirm-password prompt in `set_credentials`
+- [ ] Reconsider PyYAML as a dependency for a single value
+- [ ] Replace the placeholder text in `scan`
+- [ ] Make sure `pyproject.toml` lists everything the code imports (`paramiko`, `keyring`, `pyyaml`, `platformdirs`) and reinstall
 - [ ] Get baseline knowledge of how to write proper unit tests by following [this tutorial](https://www.youtube.com/watch?v=cHYq1MRoyI0&t=33s)
-- [ ] Write all necessary tests before adding more code to `netbuddy`
+- [ ] Write all necessary tests
 - [ ] Write logic that handles when a returned keyring password is None
