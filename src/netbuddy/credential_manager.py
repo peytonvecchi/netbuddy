@@ -19,9 +19,12 @@ class CredentialManager:
             try:
                 self.load_username_from_yaml()
                 self.get_password()
-            except:
+            except FileNotFoundError:
                 print("You currently have no credentials set to SSH into your network devices. Run `netbuddy set-credentials` to set your credentials.")
                 sys.exit(1)
+            except TypeError:
+                print("Your credentials have been corrupted. Run `netbuddy set-credentials` to re-set your credentials.")
+                sys.exit(2)
 
     def set_credentials(self) -> None:
         username = input("please enter the username you use to SSH to your devices: ")
@@ -40,6 +43,7 @@ class CredentialManager:
     def load_username_from_yaml(self) -> None:
         with open(self.yaml_file_path, "r", encoding="utf-8") as file:
             data = yaml.safe_load(file)
+            if 
         self.username = data["username"]
 
     def get_credential_status(self) -> None:
