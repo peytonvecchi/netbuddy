@@ -8,6 +8,8 @@
 - [X] Validate credential manager design to make sure it is implemented with best practice (will consult AI for this)
 - [X] Validate overall program design to make sure it is implemented with best practice (again, will consult AI for this)
 - [X] Move the YAML file to the user config folder
+- [X] Fix bug where older set of credentials still show in the OS key vault when a user adds a new set of credentials
+- [X] Add credential handling so `netbuddy` can only have one set of credentials at a time
 - [ ] Write scan function
 - [ ] Fix red flags in code that AI pointed out:
   - [x] Red flag 1: YAML path is relative to the working directory and sits inside the package (now uses `user_config_dir`)
