@@ -16,7 +16,7 @@ def scan(network, username: str, password: str):
 
 def test_ssh_reachability(ip: str) -> bool:
     try:
-        if socket.create_connection((ip, 22), timeout=0.02):
+        if socket.create_connection((ip, 22), timeout=10):
             return True
     except ConnectionRefusedError:
         print(f"{ip} is not reachable on port 22")
