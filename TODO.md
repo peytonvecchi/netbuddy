@@ -37,3 +37,4 @@
 - [X] Make sure `pyproject.toml` lists everything the code imports (`paramiko`, `keyring`, `pyyaml`, `platformdirs`) and reinstall
 - [ ] Get baseline knowledge of how to write proper unit tests by following [this tutorial](https://www.youtube.com/watch?v=cHYq1MRoyI0&t=33s)
 - [ ] Write all necessary tests
+- [ ] Replace `paramiko.AutoAddPolicy()` in `set_missing_host_key_policy` with a safer host key policy: `AutoAddPolicy` accepts any unknown host key without verifying it, which leaves the connection open to a man-in-the-middle attack (e.g. load known host keys and use `RejectPolicy` or `WarningPolicy`, or save keys on first discovery and verify them afterward)

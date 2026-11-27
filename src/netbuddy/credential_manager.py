@@ -23,9 +23,11 @@ class CredentialManager:
             if command != "set-credentials":
                 print("You currently have no credentials set to SSH into your network devices. Run `netbuddy set-credentials` to set your credentials.")
                 sys.exit(1)
+        except Exception as e:
+            print(f"check_credentials() error: {e}")
 
     def set_credentials(self) -> None:
-        if self.load_password() != None:
+        if self.password != "":
             print("Deleting prior credentials...")
             self.delete_credentials()
         username = input("please enter the username you use to SSH to your devices: ")
@@ -55,8 +57,7 @@ class CredentialManager:
     def get_credential_info(self) -> None:
         user_input = input("WARNING: This will display your credential username and password in plaintext in the terminal. Would you like to continue? (y/N) ").lower()
         if user_input == "y" or user_input == "ye" or user_input == "yes":
-            password = self.load_password()
-            print(f"username: {self.username}\npassword: {password}")
+            print(f"username: {self.username}\npassword: {self.password}")
         else:
             sys.exit(0)
 
