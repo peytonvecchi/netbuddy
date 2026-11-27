@@ -32,8 +32,8 @@
 - [ ] Group and order imports in both files
 - [ ] `\n` plus `end=""` in `get_credential_status`
 - [ ] No input validation or confirm-password prompt in `set_credentials`
-- [ ] Reconsider PyYAML as a dependency for a single value
-- [ ] Replace the placeholder text in `scan`
-- [ ] Make sure `pyproject.toml` lists everything the code imports (`paramiko`, `keyring`, `pyyaml`, `platformdirs`) and reinstall
+- [X] Reconsider PyYAML as a dependency for a single value
+- [X] Replace the placeholder text in `scan`
+- [X] Make sure `pyproject.toml` lists everything the code imports (`paramiko`, `keyring`, `pyyaml`, `platformdirs`) and reinstall
 - [ ] Get baseline knowledge of how to write proper unit tests by following [this tutorial](https://www.youtube.com/watch?v=cHYq1MRoyI0&t=33s)
 - [ ] Write all necessary tests
