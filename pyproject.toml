@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 name = "netbuddy"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["paramiko", "keyring", "pyyaml"]
+dependencies = ["paramiko", "keyring", "pyyaml", "platformdirs"]
 
 [project.optional-dependencies]
 dev = ["pytest"]

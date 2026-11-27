@@ -1,6 +1,7 @@
 import argparse
 from netbuddy import credential_manager
 import ipaddress
+from netbuddy import scan
 
 def main():
     parser = build_argument_parser()
@@ -9,8 +10,7 @@ def main():
     cred_man.check_credentials(args.command)
     match args.command:
         case "scan":
-            print("check: needs to be implemented")
-            print(cred_man.get_password())
+            scan.scan(args.subnet, cred_man.username, cred_man.password)
         case "set-credentials":
             cred_man.set_credentials()
         case "delete-credentials":
