@@ -3,4 +3,5 @@
 .vscode
 __pycache__
 data
+generate_lab_ssh_keys.py
 worklog-template.md
