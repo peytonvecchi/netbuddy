@@ -1,0 +1,7 @@
+# YYYY-MM-DD - Finish get_device_type()
+
+## Progress:
+- Finished get_device_type() function
+
+## Next Steps:
+- Write a function for `scan.py` that builds out an inventory written in yaml

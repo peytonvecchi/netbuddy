@@ -11,6 +11,7 @@
 - [X] Fix bug where older set of credentials still show in the OS key vault when a user adds a new set of credentials
 - [X] Add credential handling so `netbuddy` can only have one set of credentials at a time
 - [ ] Write scan function
-  - [ ] Finish get_device_type()
+  - [X] Finish get_device_type()
+  - [ ] Write a function for `scan.py` that builds out an inventory written in yaml
 - [ ] Replace `paramiko.AutoAddPolicy()` in `set_missing_host_key_policy` with a safer host key policy: `AutoAddPolicy` accepts any unknown host key without verifying it, which leaves the connection open to a man-in-the-middle attack (e.g. load known host keys and use `RejectPolicy` or `WarningPolicy`, or save keys on first discovery and verify them afterward)
 - [ ] Handle paramiko authentication exception: AuthenticationException 
