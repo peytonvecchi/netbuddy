@@ -8,10 +8,8 @@ def scan(network, username: str, password: str):
         if test_ssh_reachability(str(ip)) == False:
             pass
         else:
-            show_version_output = connect_to_network_device(str(ip), username, password)
-            print(show_version_output)
-            if "cisco" in show_version_output.lower():
-                print(f"{ip} is a CISCO DEVICE")
+            show_version_output = connect_to_network_device(str(ip), username, password).lower()
+            device_type = get_device_type(show_version_output)
 
 
 def test_ssh_reachability(ip: str) -> bool:
@@ -37,8 +35,19 @@ def connect_to_network_device(ip, username, password):
             password=password,
             timeout=10
         )
-        stdin, stdout, stderr = client.exec_command("show version")
+        _, stdout, _ = client.exec_command("show version")
         output = stdout.read().decode("utf-8")
         return output
     finally:
         client.close()
+
+def get_device_type(show_version_output: str) -> str:
+    cisco_ios = [" ios ", "ios-xe", "iosxe"]
+    cisco_nxos = ["nx-os", "nxos"]
+    if "cisco" in show_version_output:
+        for version in cisco_ios:
+            if version in show_version_output:
+                return "cisco_ios"
+        for version in cisco_nxos:
+            if version in show_version_output:
+                return "cisco_nxos"
