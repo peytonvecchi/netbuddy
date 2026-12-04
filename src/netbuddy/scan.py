@@ -1,7 +1,9 @@
 import paramiko
 import socket
+from netbuddy.device import Device
 
 def scan(network, username: str, password: str):
+    devices = []
     print("Scanning...")
     host_ips = list(network.hosts())
     for ip in host_ips:
@@ -9,8 +11,11 @@ def scan(network, username: str, password: str):
             pass
         else:
             show_version_output = connect_to_network_device(str(ip), username, password).lower()
-            device_type = get_device_type(show_version_output)
-            print(f"{ip}: {device_type}")
+            type = get_device_type(show_version_output)
+            device = Device(device_type=type, host=ip)
+            devices.append(device)
+    print_devices(devices)
+    
 
 
 def test_ssh_reachability(ip: str) -> bool:
@@ -54,3 +59,10 @@ def get_device_type(show_version_output: str) -> str:
                 return "cisco_nxos"
     else:
         return "unknown"
+
+def print_devices(list_of_devices):
+    for device in list_of_devices:
+        print(device)
+
+def write_devices_to_yaml(list_of_devices):
+    pass
