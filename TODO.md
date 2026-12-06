@@ -14,7 +14,9 @@
   - [X] Finish get_device_type()
   - [X] Write Device class
   - [X] Update `scan.py` to create Device object for each device found
-  - [ ] Find out what a Pyton `socket` is, or what a `socket` is in general
-  - [ ] Write list of device objects to yaml in `~.config/netbuddy/`, or similar in other operating systems
+  - [X] Find out what a Python `socket` is, or what a `socket` is in general
+  - [X] Write list of device objects to yaml in `~.config/netbuddy/`, or similar in other operating systems
+  - [ ] Find out why scan does not work for R1
+    - [ ] Successfully SSH to R1
 - [ ] Replace `paramiko.AutoAddPolicy()` in `set_missing_host_key_policy` with a safer host key policy: `AutoAddPolicy` accepts any unknown host key without verifying it, which leaves the connection open to a man-in-the-middle attack (e.g. load known host keys and use `RejectPolicy` or `WarningPolicy`, or save keys on first discovery and verify them afterward)
 - [ ] Handle paramiko authentication exception: AuthenticationException 
