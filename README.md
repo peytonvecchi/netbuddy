@@ -3,7 +3,7 @@
 A Python command-line tool that scans a subnet over SSH and builds an inventory of network devices. Config backup, drift detection, and compliance checks are planned.
 
 A learning project, tested in a GNS3 lab. 
-Work in Progress
+Work in Progress.
 
 ## Install
 ```
